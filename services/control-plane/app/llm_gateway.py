@@ -29,7 +29,7 @@ def _build_free_model_list() -> list[dict[str, Any]]:
                 {
                     "model_name": group,
                     "litellm_params": {
-                        "model": "gemini/gemini-2.5-flash",
+                        "model": settings.gemini_model,
                         "api_key": settings.gemini_api_key,
                     },
                 }

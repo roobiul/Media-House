@@ -17,6 +17,7 @@ class Settings(BaseSettings):
 
     # Phase 3: Free-First LLM Providers (start with 2-3, expand later)
     gemini_api_key: str = ""
+    gemini_model: str = "gemini/gemini-3.6-flash"
     groq_api_key: str = ""
     openrouter_api_key: str = ""
 
