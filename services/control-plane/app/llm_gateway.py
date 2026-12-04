@@ -13,6 +13,8 @@ from litellm import Router
 from .config import get_settings
 from .db import get_db_connection
 
+litellm.drop_params = True
+
 
 class QuotaExhaustedError(RuntimeError):
     """Raised when all configured free-tier LLM providers are unavailable or rate-limited."""
@@ -153,7 +155,7 @@ async def call_free_llm(
     except Exception as exc:
         _log_usage("router", model_group, agent_name, 0, 0, 429)
         raise QuotaExhaustedError(
-            f"All free-tier providers in '{model_group}' failed or hit rate limits: {type(exc).__name__}"
+            f"All free-tier providers in '{model_group}' failed or hit rate limits: {type(exc).__name__}: {str(exc)[:200]}"
         ) from exc
 
     used_model = getattr(response, "model", model_group) or model_group
