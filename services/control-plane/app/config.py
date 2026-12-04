@@ -15,6 +15,16 @@ class Settings(BaseSettings):
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
 
+    # Phase 3: Free-First LLM Providers (start with 2-3, expand later)
+    gemini_api_key: str = ""
+    groq_api_key: str = ""
+    openrouter_api_key: str = ""
+
+    # Optional Local/Custom OpenAI-Compatible Free LLM Proxy (e.g. http://127.0.0.1:31415/v1)
+    openai_compat_base_url: str = ""
+    openai_compat_api_key: str = ""
+    openai_compat_model: str = "auto"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

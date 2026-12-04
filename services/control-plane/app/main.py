@@ -10,6 +10,8 @@ from pydantic import BaseModel, Field
 
 from .config import Settings, get_settings
 from .db import check_db_health, get_db_connection
+from .llm_gateway import get_configured_providers_status
+from .orchestrator import run_text_production_pipeline
 from .telegram import send_telegram_message
 
 app = FastAPI(title="Robiul AI Studio Control Plane", version="0.1.0")
@@ -96,6 +98,36 @@ async def health_check(settings: Settings = Depends(get_settings)) -> dict[str, 
         "database": db_status,
         "redis": redis_status,
         "telegram_configured": telegram_configured,
+        "llm_providers": get_configured_providers_status(),
+    }
+
+
+class PipelineRunPayload(BaseModel):
+    niche_hint: str = Field(
+        default="Bangladeshi small business mistakes, digital payments, and rural awareness",
+        min_length=3,
+        max_length=300,
+    )
+
+
+@app.post("/pipeline/run")
+async def trigger_text_pipeline(
+    data: PipelineRunPayload,
+    _: str = Depends(verify_worker_token),
+) -> dict[str, Any]:
+    """Run Phase 3 LangGraph pipeline: Research -> Bengali Script -> Storyboard -> SEO -> Queue."""
+    result = await run_text_production_pipeline(data.niche_hint)
+    if result.get("error"):
+        raise HTTPException(status_code=503, detail=result["error"])
+    return {
+        "status": "queued_for_local_gpu",
+        "topic_id": result.get("topic_id"),
+        "script_id": result.get("script_id"),
+        "render_job_id": result.get("render_job_id"),
+        "selected_topic": result.get("selected_topic"),
+        "bengali_script": result.get("bengali_script"),
+        "scenes_count": len(result.get("storyboard", {}).get("scenes", [])),
+        "seo_report": result.get("seo_report"),
     }
 
 

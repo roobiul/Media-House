@@ -14,4 +14,10 @@
 - [x] Step 2.1: Initialize `f:\Media House` skeleton, `.gitignore`, and `docs/`
 - [x] Step 2.2: Create Neon PostgreSQL schema & migrations
 - [x] Step 2.3: Build Control Plane FastAPI service (`/health`, `/workers/heartbeat`, `/jobs/claim`, Telegram notifier)
-- [ ] Step 2.4: Connect Neon, Upstash, Render/Koyeb, Storage & Telegram Bot and verify live `/health`
+- [x] Step 2.4: Connect Neon, Upstash, Render/Koyeb, Storage & Telegram Bot and verify live `/health`
+
+## Phase 3: Agent Foundation
+- [x] Step 3.1: Configure Free-First LLM Gateway (`litellm` Router: Gemini + Groq + OpenRouter `:free`) & `llm_usage_logs`
+- [x] Step 3.2: Build Specialist Agents (Research, Bengali Scriptwriter, Director/Storyboard, SEO & Growth)
+- [x] Step 3.3: Build LangGraph Main Manager Orchestrator & Control Plane `/pipeline/run` endpoint
+- [ ] Step 3.4: Test end-to-end text pipeline (Topic → Bengali Script → Storyboard → SEO → Queued Render Job)
